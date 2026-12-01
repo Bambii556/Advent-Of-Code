@@ -2,36 +2,44 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Bun: Run Current Day",
+      "name": "Terminal: bun run today",
+      "type": "node-terminal",
       "request": "launch",
-      "type": "node",
-      "runtimeExecutable": "bun",
-      "runtimeArgs": ["--inspect-brk"],
+      "command": "bun run today",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Bun: Run Today",
+      "type": "bun",
+      "request": "launch",
       "program": "${workspaceFolder}/src/main.ts",
-      "args": ["2025", "12"],
+      "args": ["--today"],
       "cwd": "${workspaceFolder}",
-      "attachSimplePort": 9229,
-      "console": "integratedTerminal"
+      "watchMode": true
+    },
+    {
+      "name": "Bun: Run Current Day",
+      "type": "bun",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main.ts",
+      "args": ["${input:yearNumber}", "${input:dayNumber}"],
+      "cwd": "${workspaceFolder}"
     },
     {
       "name": "Bun: Run Specific Day",
+      "type": "bun",
       "request": "launch",
-      "type": "node",
-      "runtimeExecutable": "bun",
-      "runtimeArgs": ["--inspect-brk"],
       "program": "${workspaceFolder}/src/main.ts",
       "args": ["2024", "${input:dayNumber}"],
-      "cwd": "${workspaceFolder}",
-      "attachSimplePort": 9229,
-      "console": "integratedTerminal"
+      "cwd": "${workspaceFolder}"
     }
   ],
   "inputs": [
     {
       "id": "yearNumber",
       "type": "promptString",
-      "description": "Enter the Year (2020-2025)",
-      "default": "2025"
+      "description": "Enter the Year (2023-2026)",
+      "default": "2026"
     },
     {
       "id": "dayNumber",
