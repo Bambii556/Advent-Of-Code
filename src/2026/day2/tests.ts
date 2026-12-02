@@ -1,0 +1,28 @@
+import type { DayTests } from "../../utils/test_utils.ts";
+
+export const tests: DayTests = {
+  part1: [
+    {
+      input: "obbvb",
+      expected: 16,
+    },
+    {
+      input: "roygbv",
+      expected: 11,
+    },
+    {
+      input: "vbgyor",
+      expected: 30,
+    },
+    {
+      input: "vvvvvv",
+      expected: 35,
+    },
+  ],
+  part2: [
+    { input: "rybryb", expected: 32 },
+    { input: "vrvbvg", expected: 33 },
+    { input: "groovyyoyo", expected: 55 },
+    { input: "roygbvroygbvroygbv", expected: 103 },
+  ],
+};

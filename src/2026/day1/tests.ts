@@ -27,11 +27,12 @@ export const tests: DayTests = {
     {
       input,
       expected: 186276,
-    },],
+    },
+  ],
   part2: [
     {
       input,
       expected: 193050,
-    }
+    },
   ],
 };
