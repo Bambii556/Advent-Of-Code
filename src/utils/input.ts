@@ -137,3 +137,14 @@ export function parseRanges(input: string): [number, number][] {
     .split(",")
     .map((range) => range.split("-").map(Number) as [number, number]);
 }
+
+/**
+ * Joins rows into a newline-separated input string.
+ * The inverse of getInputLines, handy for building test inputs.
+ *
+ * @example
+ * joinLines("#.#", "...") // "#.#\n..."
+ */
+export function joinLines(...lines: string[]): string {
+  return lines.join("\n");
+}
