@@ -2,6 +2,7 @@
 
 import FastQ from "./classes/fastQ.ts";
 import Graph from "./classes/Graph.ts";
+import PointSet from "./classes/PointSet.ts";
 
 // Export commonly used types
 export type Point = [number, number];
@@ -22,4 +23,4 @@ export * from "./ranges.ts";
 export * from "./sets.ts";
 export * from "./utils.ts";
 
-export { FastQ, Graph };
+export { FastQ, Graph, PointSet };

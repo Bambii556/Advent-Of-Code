@@ -10,9 +10,12 @@ import {
   getPrimeFactors,
   integerSqrt,
   isPerfectSquare,
+  joinLines,
   mergeRanges,
   modInverse,
   modPow,
+  PointSet,
+  parseNumbers,
   polygonBoundaryPoints,
   polygonInteriorPoints,
   setEquals,
@@ -138,5 +141,34 @@ describe("Graph.findShortestPath", () => {
     expect(graph.findShortestPath("a", (n) => n === "a", getNeighbors)).toEqual(
       { path: ["a"], cost: 0 },
     );
+  });
+});
+
+describe("PointSet", () => {
+  test("add, has, delete, size and iteration", () => {
+    const set = new PointSet([[1, 2]]);
+    set.add(3, 4);
+    expect(set.has(1, 2)).toBe(true);
+    expect(set.has(2, 1)).toBe(false);
+    expect(set.size).toBe(2);
+    expect([...set]).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+    expect(set.delete(1, 2)).toBe(true);
+    expect(set.size).toBe(1);
+  });
+});
+
+describe("parseNumbers", () => {
+  test("splits on comma by default and accepts a separator", () => {
+    expect(parseNumbers("1,2,-3")).toEqual([1, 2, -3]);
+    expect(parseNumbers(" 4 5 6 ", " ")).toEqual([4, 5, 6]);
+  });
+});
+
+describe("joinLines", () => {
+  test("joins rows with newlines", () => {
+    expect(joinLines("a", "b")).toBe("a\nb");
   });
 });

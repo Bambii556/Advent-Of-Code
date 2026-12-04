@@ -148,3 +148,15 @@ export function parseRanges(input: string): [number, number][] {
 export function joinLines(...lines: string[]): string {
   return lines.join("\n");
 }
+
+/**
+ * Parse a delimited list of numbers, e.g. "1,2,3" -> [1, 2, 3].
+ * Use findNumbers instead when the numbers are buried in other text.
+ *
+ * @example
+ * parseNumbers("1,2,3") // [1, 2, 3]
+ * parseNumbers("4 5 6", " ") // [4, 5, 6]
+ */
+export function parseNumbers(line: string, separator: string = ","): number[] {
+  return line.trim().split(separator).map(Number);
+}
