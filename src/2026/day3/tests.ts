@@ -1,17 +1,31 @@
+import { joinLines } from "../../utils/index.ts";
 import type { DayTests } from "../../utils/test_utils.ts";
-
-const g = (...rows: string[]) => rows.join("\n");
 
 export const tests: DayTests = {
   part1: [
-    { input: g("#...#", ".....", ".....", ".....", "#...#"), expected: 1 },
-    { input: g(".#..#", ".....", ".....", ".#..#", "....."), expected: 1 },
-    { input: g(".....", ".....", ".##..", ".##..", "....."), expected: 1 },
-    { input: g("#.###", ".##.#", "##.##", ".#.#.", ".##.#"), expected: 1 },
-    { input: g("#..#", ".##.", ".##.", "#..#"), expected: 2 },
-    { input: g("#...#", ".....", "..#.#", ".....", "#.#.#"), expected: 2 },
     {
-      input: g(
+      input: joinLines("#...#", ".....", ".....", ".....", "#...#"),
+      expected: 1,
+    },
+    {
+      input: joinLines(".#..#", ".....", ".....", ".#..#", "....."),
+      expected: 1,
+    },
+    {
+      input: joinLines(".....", ".....", ".##..", ".##..", "....."),
+      expected: 1,
+    },
+    {
+      input: joinLines("#.###", ".##.#", "##.##", ".#.#.", ".##.#"),
+      expected: 1,
+    },
+    { input: joinLines("#..#", ".##.", ".##.", "#..#"), expected: 2 },
+    {
+      input: joinLines("#...#", ".....", "..#.#", ".....", "#.#.#"),
+      expected: 2,
+    },
+    {
+      input: joinLines(
         "#...#..",
         ".......",
         "..#...#",
@@ -22,16 +36,34 @@ export const tests: DayTests = {
       ),
       expected: 2,
     },
-    { input: g(".##..", ".##.#", ".....", "#.##.", "..##."), expected: 2 },
-    { input: g("#.#.#", ".....", "#.#.#", ".....", "#.#.#"), expected: 5 },
-    { input: g("#####", "#####", "#####", "#####", "#####"), expected: 30 },
+    {
+      input: joinLines(".##..", ".##.#", ".....", "#.##.", "..##."),
+      expected: 2,
+    },
+    {
+      input: joinLines("#.#.#", ".....", "#.#.#", ".....", "#.#.#"),
+      expected: 5,
+    },
+    {
+      input: joinLines("#####", "#####", "#####", "#####", "#####"),
+      expected: 30,
+    },
   ],
   part2: [
-    { input: g("#...#", ".....", ".....", ".....", "#...#"), expected: 1 },
-    { input: g(".#...", "....#", ".....", "#....", "...#."), expected: 1 },
-    { input: g("..#..", ".....", "#...#", ".....", "..#.."), expected: 1 },
     {
-      input: g(
+      input: joinLines("#...#", ".....", ".....", ".....", "#...#"),
+      expected: 1,
+    },
+    {
+      input: joinLines(".#...", "....#", ".....", "#....", "...#."),
+      expected: 1,
+    },
+    {
+      input: joinLines("..#..", ".....", "#...#", ".....", "..#.."),
+      expected: 1,
+    },
+    {
+      input: joinLines(
         "....#..",
         ".......",
         "#......",
@@ -43,7 +75,7 @@ export const tests: DayTests = {
       expected: 1,
     },
     {
-      input: g(
+      input: joinLines(
         "#..#..#",
         ".......",
         ".......",
@@ -55,7 +87,7 @@ export const tests: DayTests = {
       expected: 6,
     },
     {
-      input: g(
+      input: joinLines(
         "..#....",
         "....#..",
         ".#....#",
@@ -66,9 +98,12 @@ export const tests: DayTests = {
       ),
       expected: 6,
     },
-    { input: g("#.###", ".##.#", "##.##", ".#.#.", ".##.#"), expected: 5 },
     {
-      input: g(
+      input: joinLines("#.###", ".##.#", "##.##", ".#.#.", ".##.#"),
+      expected: 5,
+    },
+    {
+      input: joinLines(
         "#######",
         "#######",
         "#######",
