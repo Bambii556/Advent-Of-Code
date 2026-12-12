@@ -126,3 +126,18 @@ export const RegexPatterns = {
   coordinates: /\((\d+),\s*(\d+)\)/,
   hexColor: /#[0-9a-f]{6}/i,
 };
+
+/**
+ * Maps the values of an object, keeping its keys.
+ *
+ * @example
+ * mapValues({ a: 1, b: 2 }, (v) => v * 2) // { a: 2, b: 4 }
+ */
+export function mapValues<T, U>(
+  obj: Record<string, T>,
+  fn: (value: T, key: string) => U,
+): Record<string, U> {
+  return Object.fromEntries(
+    Object.entries(obj).map(([k, v]) => [k, fn(v, k)]),
+  );
+}

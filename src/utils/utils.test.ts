@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
+  buildAdjacency,
+  matrix,
+  mapValues,
+  sideCells,
+  bfsGridDistances,
+  dijkstraMulti,
   crt,
   Graph,
   gcdArray,
@@ -170,5 +176,45 @@ describe("parseNumbers", () => {
 describe("joinLines", () => {
   test("joins rows with newlines", () => {
     expect(joinLines("a", "b")).toBe("a\nb");
+  });
+});
+
+describe("dijkstraMulti / bfsGridDistances", () => {
+  test("dijkstraMulti uses the nearest source", () => {
+    const adj: [number, number][][] = [[[1, 5]], [[2, 1]], [], [[2, 2]]];
+    expect(dijkstraMulti([0, 3], adj)).toEqual([0, 5, 2, 0]);
+  });
+
+  test("bfsGridDistances walks open cells from many sources", () => {
+    const d = bfsGridDistances(["..#", "#.."], [[0, 0]]);
+    expect(d.get(1 * 3 + 2)).toBe(3);
+    expect(d.has(0 * 3 + 2)).toBe(false);
+  });
+});
+
+describe("sideCells / mapValues", () => {
+  test("sideCells returns each edge as [row, col]", () => {
+    expect(sideCells(0, 2, 3)).toEqual([[0, 0], [1, 0]]);
+    expect(sideCells(1, 2, 3)).toEqual([[0, 2], [1, 2]]);
+    expect(sideCells(2, 2, 3)).toEqual([[0, 0], [0, 1], [0, 2]]);
+    expect(sideCells(3, 2)).toEqual([[1, 0], [1, 1]]);
+  });
+
+  test("mapValues keeps keys", () => {
+    expect(mapValues({ a: 1, b: 2 }, (v) => v * 2)).toEqual({ a: 2, b: 4 });
+  });
+});
+
+describe("matrix / buildAdjacency", () => {
+  test("matrix builds from (row, col)", () => {
+    expect(matrix(2, 3, (r, c) => r * 3 + c)).toEqual([[0, 1, 2], [3, 4, 5]]);
+  });
+
+  test("buildAdjacency feeds dijkstraMulti", () => {
+    const { adj, addEdge } = buildAdjacency(3);
+    addEdge(0, 1, 2);
+    addEdge(1, 2, 3, true);
+    expect(dijkstraMulti([0], adj)).toEqual([0, 2, 5]);
+    expect(dijkstraMulti([2], adj)).toEqual([Infinity, Infinity, 0]);
   });
 });

@@ -467,3 +467,21 @@ export function getAdjacentWithDiagonalsInBounds(
     isInBounds(r, c, grid),
   );
 }
+
+/**
+ * Cells along one edge of a rows x cols grid, as [row, col].
+ * side: 0 = left, 1 = right, 2 = top, 3 = bottom.
+ *
+ * @example
+ * sideCells(1, 2, 3) // [[0, 2], [1, 2]]
+ */
+export function sideCells(
+  side: number,
+  rows: number,
+  cols = rows,
+): [number, number][] {
+  if (side < 2) {
+    return Array.from({ length: rows }, (_, r) => [r, side === 0 ? 0 : cols - 1]);
+  }
+  return Array.from({ length: cols }, (_, c) => [side === 2 ? 0 : rows - 1, c]);
+}

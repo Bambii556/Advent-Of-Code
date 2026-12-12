@@ -883,3 +883,19 @@ export function findCommonNumbers(first: number[], second: number[]): number[] {
   // Filter first array to only include numbers present in second array
   return first.filter((num) => secondSet.has(num));
 }
+
+/**
+ * Builds a rows x cols matrix from a function of (row, col).
+ *
+ * @example
+ * matrix(2, 2, (r, c) => r + c) // [[0, 1], [1, 2]]
+ */
+export function matrix<T>(
+  rows: number,
+  cols: number,
+  fn: (row: number, col: number) => T,
+): T[][] {
+  return Array.from({ length: rows }, (_, r) =>
+    Array.from({ length: cols }, (_, c) => fn(r, c)),
+  );
+}

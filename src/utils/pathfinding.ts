@@ -206,6 +206,78 @@ export function dijkstra(
   );
 }
 
+/**
+ * Multi-source Dijkstra on a numeric adjacency list.
+ *
+ * When to use:
+ * - Distance from a SET of start nodes (any of them) to every node
+ * - Nodes are 0..n-1 and edges are weighted
+ *
+ * @param adj adj[u] = [[v, weight], ...]
+ * @returns dist[v] (Infinity when unreachable)
+ */
+export function dijkstraMulti(
+  starts: number[],
+  adj: [number, number][][],
+): number[] {
+  const dist = new Array<number>(adj.length).fill(Infinity);
+  const pq = new PriorityQueue<number>();
+  for (const s of starts) {
+    dist[s] = 0;
+    pq.push(0, s);
+  }
+  while (!pq.isEmpty()) {
+    const u = pq.pop()!;
+    for (const [v, w] of adj[u]) {
+      if (dist[u] + w < dist[v]) {
+        dist[v] = dist[u] + w;
+        pq.push(dist[v], v);
+      }
+    }
+  }
+  return dist;
+}
+
+/**
+ * Multi-source BFS over a grid, 4-directional, unit cost.
+ *
+ * When to use:
+ * - Distance from a set of start cells (e.g. a whole edge) to every open cell
+ *
+ * @param grid rows of characters (string[] or string[][])
+ * @param sources [row, col] start cells
+ * @param open character that can be walked on
+ * @returns Map keyed by row * width + col
+ */
+export function bfsGridDistances(
+  grid: string[] | string[][],
+  sources: Point[],
+  open = ".",
+): Map<number, number> {
+  const h = grid.length;
+  const w = grid[0].length;
+  const dist = new Map<number, number>();
+  const queue: number[] = [];
+  for (const [r, c] of sources) {
+    dist.set(r * w + c, 0);
+    queue.push(r * w + c);
+  }
+  for (let i = 0; i < queue.length; i++) {
+    const k = queue[i];
+    const r = Math.floor(k / w);
+    const c = k % w;
+    for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      const y = r + dr;
+      const x = c + dc;
+      if (y < 0 || x < 0 || y >= h || x >= w || grid[y][x] !== open) continue;
+      if (dist.has(y * w + x)) continue;
+      dist.set(y * w + x, dist.get(k)! + 1);
+      queue.push(y * w + x);
+    }
+  }
+  return dist;
+}
+
 export function dijkstraGrid(
   start: Point,
   grid: string[][],
@@ -324,4 +396,17 @@ export function bfs(
   }
 
   return null;
+}
+
+/**
+ * Numeric adjacency list for dijkstraMulti: nodes 0..n-1, weighted edges.
+ * addEdge is undirected unless directed is true.
+ */
+export function buildAdjacency(n: number) {
+  const adj: [number, number][][] = Array.from({ length: n }, () => []);
+  const addEdge = (a: number, b: number, w = 1, directed = false) => {
+    adj[a].push([b, w]);
+    if (!directed) adj[b].push([a, w]);
+  };
+  return { adj, addEdge };
 }
