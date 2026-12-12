@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
+  minOf,
   buildAdjacency,
   matrix,
   mapValues,
@@ -216,5 +217,12 @@ describe("matrix / buildAdjacency", () => {
     addEdge(1, 2, 3, true);
     expect(dijkstraMulti([0], adj)).toEqual([0, 2, 5]);
     expect(dijkstraMulti([2], adj)).toEqual([Infinity, Infinity, 0]);
+  });
+});
+
+describe("minOf", () => {
+  test("returns the smallest mapped value, Infinity when empty", () => {
+    expect(minOf([3, 1, 2], (n) => n * 2)).toBe(2);
+    expect(minOf([], () => 1)).toBe(Infinity);
   });
 });

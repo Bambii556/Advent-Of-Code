@@ -899,3 +899,15 @@ export function matrix<T>(
     Array.from({ length: cols }, (_, c) => fn(r, c)),
   );
 }
+
+/**
+ * Smallest value of `getValue` over `items`; Infinity when `items` is empty.
+ *
+ * @example
+ * minOf([[0, 1], [2, 3]], ([a, b]) => a + b) // 1
+ */
+export function minOf<T>(items: T[], getValue: (item: T) => number): number {
+  let smallest = Infinity;
+  for (const item of items) smallest = Math.min(smallest, getValue(item));
+  return smallest;
+}
